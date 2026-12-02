@@ -138,7 +138,7 @@ class Speller:
         if any(edit_distance(word, stop) <= best[1] for stop in self._stopwords):
             return None
         return best[3], best[1], best[2]
-
+#devuel ve si exite una correccion ortografica o nada si no hay
     def suggest(self, query):
         """Consulta corregida como {"query", "changes"}, o None si no hay una candidata clara."""
         text = unicodedata.normalize("NFKC", query).casefold()    # el mismo preprocesado que `tokenize`
