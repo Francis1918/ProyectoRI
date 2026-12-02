@@ -136,7 +136,7 @@ class OnnxEncoder:
         )
         self.input_names = {item.name for item in self.session.get_inputs()}
         self.tokenizer = WordPiece(vocab_path)
-
+#procesa las consulta por lotes y genera un vct normalizado para cada consulta con mini LM
     def encode(self, texts, batch_size=32):
         batches = []
         for offset in range(0, len(texts), batch_size):
