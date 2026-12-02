@@ -172,7 +172,7 @@ function parseHash() {
   const [path, query = ''] = raw.split('?');
   return { path, params: new URLSearchParams(query) };
 }
-
+//leer la ruta que dejo le busqueda que se envio, llama a showsearch, route lee la consulta el metodo y cantidad de resultados en la url y llama a show search,
 async function route({ focusHeading = true } = {}) {
   const { path, params } = parseHash();
   const controller = abortInflight();
@@ -200,7 +200,7 @@ async function route({ focusHeading = true } = {}) {
     if (focusHeading) input.focus({ preventScroll: true });
   }
 }
-
+// toma lo que escribi limpia espacios y evita que recargue el formuladio con el evio  si no hay infomracion escdite leo pide
 function submitSearch(event) {
   event.preventDefault();
   const q = input.value.replace(/\s+/g, ' ').trim();
