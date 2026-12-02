@@ -150,7 +150,7 @@ class Engine:
         return {"query": query, "method": method, "label": LABELS[method], "n": n,
                 "took_ms": took, "count": len(results), **self._judged_info(judged), "hits": results,
                 "suggestion": suggestion}
-
+#la busqueda lexica como semantica pasan por aqui, solo se activa cuando da cero es cuando quiere sugeriri un acorreccortografica
     def compare(self, query, n):
         judged = self.judgment(query) #ejecutar la consulta con los cuatrosmtoedso diferentes  para mostrar su puntaje juntos
         methods, ranks, order = [], {}, []

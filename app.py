@@ -141,7 +141,7 @@ def search(response: Response, q: Text, method: Method = "semantic", n: Top = 10
     INSTANCE["searches"] += 1 # y cuantos resultados que quoier ver
     return get_engine().search(clean(q), method, n)
 # app.py pasa esos datos al motor que hace la busqueda y devuelve los resultados
-# esta ruta pasa la consulta al motor y devuelve los resultados en json
+# esta ruta pasa la consulta al motor y fast api devuelve los resultados en json, registra a py search
 
 @app.get("/api/compare")
 def compare(response: Response, q: Text, n: Top = 10):
