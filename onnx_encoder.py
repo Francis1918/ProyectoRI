@@ -144,12 +144,12 @@ class OnnxEncoder:
         if not batches:
             return np.zeros((0, self.dimension), dtype=np.float32)
         return np.concatenate(batches)
-
+#
     def _encode_batch(self, texts):
         #mini LM convierte el texto de la consutla en un vct
         #codfica texto en VCT con mini LM para la busqueda semantica, primero tokeniza el texto y luego lo pasa por el modelo onnx y devuelve un vector normalizado
         encoded = [self.tokenizer.encode(text) for text in texts]
-        width = max(len(ids) for ids in encoded)
+        width = max(len(ids) for ids in encoded)# promedia la salida de tokens reales
         input_ids = np.zeros((len(encoded), width), dtype=np.int64)
         mask = np.zeros((len(encoded), width), dtype=np.int64)
         for row, ids in enumerate(encoded):
